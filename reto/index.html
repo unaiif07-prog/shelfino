@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¡Te reto en Shelfino!</title>
+  <meta name="description" content="Únete a mi ranking y a ver quién gana más estrellas esta semana.">
+  <meta name="robots" content="noindex">
+  <!-- Lo que enseña WhatsApp al pegar el enlace. Las direcciones tienen que ser completas: cambiarlas si cambia el dominio. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Shelfino">
+  <meta property="og:title" content="¡Te reto en Shelfino!">
+  <meta property="og:description" content="Únete a mi ranking y a ver quién gana más estrellas esta semana.">
+  <meta property="og:url" content="https://shelfino.naienza.com/reto/">
+  <meta property="og:image" content="https://shelfino.naienza.com/img/reto.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="../img/icono.png">
+  <link rel="stylesheet" href="../estilo.css">
+  <style>
+    main { max-width: 480px; text-align: center; }
+    .logo { width: min(300px, 74%); }
+    .foto { display: block; width: 100%; height: auto; border-radius: 16px; margin: 0 0 14px; }
+    .tarjeta { padding: 16px 16px 22px; }
+    h1 { font-size: 28px; }
+    .sub { color: var(--tinta-suave); margin: 4px 0 18px; }
+    .pregunta { font-weight: 600; margin: 18px 0 6px; }
+    .boton { display: block; font-size: 21px; padding: 15px 20px; margin: 0; }
+    .boton.verde { background: #22a797; box-shadow: 0 4px 0 #15786c; }
+    .nota { color: var(--tinta-suave); font-size: 15px; line-height: 1.45; margin: 16px 4px 0; }
+    /* En el móvil tiene que verse entero, con la barra de Safari incluida */
+    @media (max-width: 480px) {
+      main { padding-top: 14px; }
+      .logo { width: min(210px, 58%); margin-bottom: 12px; }
+      .tarjeta { padding-bottom: 16px; }
+      .sub { margin-bottom: 0; }
+      .pregunta { margin-top: 14px; }
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="toldo"></div>
+  <main>
+    <img class="logo" src="../img/logo.png" alt="Shelfino">
+    <section class="tarjeta">
+      <img class="foto" src="../img/amigos.jpg" alt="" width="900" height="380">
+      <h1 data-t="title">¡Te han retado!</h1>
+      <p class="sub" data-t="sub">A ver quién gana más estrellas esta semana.</p>
+      <div id="tiene" hidden>
+        <p class="pregunta" data-t="have">¿Ya tienes Shelfino?</p>
+        <a class="boton" id="abrir" href="#" data-t="open">Aceptar el reto</a>
+      </div>
+      <div id="falta">
+        <p class="pregunta" id="aunno" data-t="havenot">¿Todavía no?</p>
+        <a class="boton verde" id="descargar" href="https://apps.apple.com/app/id6836461801" data-t="get">Descargar gratis</a>
+      </div>
+      <p class="nota" id="nota" data-t="note"></p>
+    </section>
+    <footer>© 2026 NAIENZA · <a href="../privacidad.html" data-t="privacy">Política de privacidad</a></footer>
+  </main>
+  <script>
+    // Quien invita va detrás de «#» en la dirección: esa parte no sale del navegador, así que esta web no la recibe ni la
+    // guarda. Sin cookies ni estadísticas.
+    (function () {
+      var texts = {
+        es: {
+          title: "¡Te han retado!", sub: "A ver quién gana más estrellas esta semana.", have: "¿Ya tienes Shelfino?", open: "Aceptar el reto", havenot: "¿Todavía no?", get: "Descargar gratis", privacy: "Política de privacidad",
+          ios: "Después, vuelve aquí y acepta el reto.",
+          android: "Shelfino llegará pronto a Google Play.",
+          desktop: "Abre este enlace en tu móvil para aceptar el reto.",
+          broken: "A este enlace le falta un trozo. Pídele a tu amigo que te lo mande otra vez, o su código."
+        },
+        en: {
+          title: "You've been challenged!", sub: "Who will win the most stars this week?", have: "Already have Shelfino?", open: "Accept the challenge", havenot: "Not yet?", get: "Download for free", privacy: "Privacy policy",
+          ios: "Then come back here and accept.",
+          android: "Shelfino is coming soon to Google Play.",
+          desktop: "Open this link on your phone to accept the challenge.",
+          broken: "Part of this link is missing. Ask your friend to send it again, or to send you their code."
+        }
+      };
+      var lang = /^es|^ca|^eu|^gl/i.test(navigator.language || "") ? "es" : "en", t = texts[lang];
+      document.documentElement.lang = lang;
+      var agent = navigator.userAgent, android = /Android/i.test(agent);
+      var ios = /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
+
+      function show() {
+        var id = location.hash.slice(1), good = /^[A-Za-z0-9]{20,40}$/.test(id);
+        t.note = !good ? t.broken : ios ? t.ios : android ? t.android : t.desktop;
+        document.querySelectorAll("[data-t]").forEach(function (e) { e.textContent = t[e.dataset.t]; });
+        var accept = good && (ios || android);
+        document.getElementById("tiene").hidden = !accept;
+        document.getElementById("aunno").hidden = !accept;
+        if (good) document.getElementById("abrir").href = "shelfino://reto?de=" + id;
+        document.getElementById("falta").hidden = android;
+      }
+      window.addEventListener("hashchange", show);
+      show();
+    })();
+  </script>
+</body>
+</html>
